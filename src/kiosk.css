@@ -43,7 +43,12 @@ body,
   width: 100vw;
   height: 100vh;
   overflow: hidden;
-  background: radial-gradient(circle at 20% 20%, #162338 0%, #09101a 55%, #05080f 100%);
+  background: radial-gradient(circle at 20% 20%, #101827 0%, #060911 58%, #020307 100%);
+  transition: background 0.35s ease;
+}
+
+.stage-root.kiosk-dark {
+  background: radial-gradient(circle at 50% 18%, #0c121e 0%, #04060b 55%, #010204 100%);
 }
 
 .stage-3d {
@@ -56,8 +61,8 @@ body,
 }
 
 .stage-3d.dimmed {
-  opacity: 0.28;
-  filter: blur(8px) saturate(0.8);
+  opacity: 0.14;
+  filter: blur(12px) saturate(0.6);
 }
 
 .stage-3d canvas {
@@ -78,19 +83,38 @@ body,
   pointer-events: none;
 }
 
+/* Subtle snow accent resting on top edge of floating pills & bezel */
 .stage-brand,
 .stage-controls {
+  position: relative;
   pointer-events: auto;
   display: flex;
   align-items: center;
   gap: 8px;
   padding: 7px 12px;
   border-radius: 14px;
-  background: rgba(11, 18, 30, 0.72);
+  background: rgba(8, 12, 20, 0.78);
   backdrop-filter: blur(16px);
   -webkit-backdrop-filter: blur(16px);
-  border: 1px solid rgba(148, 163, 184, 0.18);
-  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.36);
+  border: 1px solid rgba(203, 224, 248, 0.22);
+  box-shadow:
+    0 10px 28px rgba(0, 0, 0, 0.45),
+    0 -1px 0 0 rgba(226, 240, 255, 0.55) inset;
+}
+
+.stage-brand::before,
+.stage-controls::before {
+  content: '';
+  position: absolute;
+  top: -3px;
+  left: 12px;
+  right: 12px;
+  height: 4px;
+  border-radius: 999px 999px 2px 2px;
+  background: linear-gradient(180deg, #f5faff 0%, #cfe4fb 100%);
+  opacity: 0.85;
+  pointer-events: none;
+  box-shadow: 0 0 8px rgba(207, 228, 251, 0.35);
 }
 
 .brand-icon {
@@ -180,7 +204,7 @@ body,
 .kiosk-stage-wrap {
   position: fixed;
   z-index: 20;
-  top: 72px;
+  top: 82px;
   bottom: 18px;
   display: flex;
   align-items: center;
@@ -213,14 +237,28 @@ body,
   max-height: 760px;
   padding: 12px 10px 10px;
   border-radius: 30px;
-  background: linear-gradient(155deg, #273449 0%, #0f172a 48%, #1e293b 100%);
-  border: 1.5px solid rgba(148, 163, 184, 0.28);
+  background: linear-gradient(160deg, #1b2230 0%, #090d14 48%, #141a25 100%);
+  border: 1.5px solid rgba(203, 224, 248, 0.28);
   box-shadow:
-    0 30px 70px rgba(0, 0, 0, 0.65),
-    0 0 0 1px rgba(255, 255, 255, 0.05) inset,
-    0 2px 10px rgba(255, 255, 255, 0.08) inset;
+    0 30px 72px rgba(0, 0, 0, 0.78),
+    0 0 28px rgba(186, 218, 255, 0.08),
+    0 0 0 1px rgba(255, 255, 255, 0.06) inset,
+    0 2px 10px rgba(226, 240, 255, 0.1) inset;
   display: flex;
   flex-direction: column;
+}
+
+/* Organic snowcap resting flush along the top rounded rim of the floating window */
+.bezel-snowcap {
+  position: absolute;
+  top: -11px;
+  left: 10px;
+  right: 10px;
+  width: calc(100% - 20px);
+  height: 18px;
+  pointer-events: none;
+  z-index: 5;
+  filter: drop-shadow(0 2px 6px rgba(207, 228, 251, 0.28));
 }
 
 .kiosk-bezel.danger-rim {

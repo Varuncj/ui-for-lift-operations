@@ -12,6 +12,7 @@ import { LiftKioskController, KioskSnapshot, ViewMode } from './simulation/kiosk
 import { FloorIndex, LightingMode } from './simulation/types';
 import { CollegeLiftScene } from './three/CollegeLiftScene';
 import { LiftTouchscreen } from './components/LiftTouchscreen';
+import { SnowEffect } from './components/SnowEffect';
 
 export default function App() {
   const hostRef = useRef<HTMLDivElement | null>(null);
@@ -109,11 +110,17 @@ export default function App() {
   };
 
   return (
-    <div className="stage-root">
+    <div className={`stage-root ${viewMode === 'KIOSK_ONLY' ? 'kiosk-dark' : ''}`}>
       {/* Live 3D Architectural Backdrop (strictly driven by touchscreen!) */}
       <div
         ref={hostRef}
         className={`stage-3d ${viewMode === 'KIOSK_ONLY' ? 'dimmed' : ''}`}
+      />
+
+      {/* Ambient Falling Snow Background Layer */}
+      <SnowEffect
+        intensity={lightingMode === 'NIGHT' || viewMode === 'KIOSK_ONLY' ? 0.95 : 0.6}
+        zIndex={12}
       />
 
       {/* Minimal Top Bar */}

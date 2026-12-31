@@ -137,6 +137,33 @@ export function LiftTouchscreen({
       role="region"
       aria-label="In-Lift Smart Touchscreen Operating Panel"
     >
+      {/* Organic snow drift resting on the top edge of the floating window */}
+      <svg
+        className="bezel-snowcap"
+        viewBox="0 0 360 22"
+        preserveAspectRatio="none"
+        aria-hidden="true"
+      >
+        <defs>
+          <linearGradient id="snowCapGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+            <stop offset="0%" stopColor="#f8fcff" />
+            <stop offset="55%" stopColor="#d8e9fc" />
+            <stop offset="100%" stopColor="#b7d4f2" />
+          </linearGradient>
+        </defs>
+        <path
+          d="M 2 21 C 10 11, 24 9, 44 10 C 66 11, 82 7, 108 8 C 134 9, 152 6, 178 7 C 204 8, 224 10, 248 8 C 272 6, 294 9, 316 9 C 336 9, 349 12, 358 21 L 358 22 L 2 22 Z"
+          fill="url(#snowCapGrad)"
+        />
+        <path
+          d="M 10 16 C 34 11, 78 10, 128 11 C 176 9, 232 12, 286 10 C 318 10, 340 13, 352 18"
+          fill="none"
+          stroke="rgba(255,255,255,0.85)"
+          strokeWidth="1.2"
+          strokeLinecap="round"
+        />
+      </svg>
+
       {/* Subtle hardware camera pinhole & speaker slot */}
       <div className="bezel-hardware">
         <span className="bezel-slot" />
